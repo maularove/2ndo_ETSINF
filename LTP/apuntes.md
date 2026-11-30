@@ -260,3 +260,35 @@ Este triple indica que, si se cumple la precondición `P` antes de ejecutar el
 programa y este termina, entonces se cumple la postcondición `Q`. Por ello,
 es especialmente adecuada para la verificación formal y la demostración de
 la corrección de los programas.
+
+---
+
+###  ¿Cómo se traduce la sintaxis de Java a Notación Funcional?
+Los métodos en Java se traducen a funciones currificadas en notación de tipos indicando sus argumentos separados por flechas (`->`) y terminando en el tipo de retorno:
+
+* **Tipos Básicos:**
+  * `int` $\rightarrow$ `Int`
+  * `boolean` $\rightarrow$ `Bool`
+  * `String` $\rightarrow$ `String`
+  * Un objeto o tipo genérico `<E>` $\rightarrow$ Una letra minúscula (ej. `a`)
+  * Una lista `List<E>` $\rightarrow$ Se escribe como **`[a]`** o `List a`
+
+### 2. Regla de oro para leer la firma:
+Si un método Java recibe un argumento de tipo `List<E>`, otro de tipo `E`, y devuelve `List<Boolean>`, su tipo funcional es:
+$$\text{Argumento 1} \rightarrow \text{Argumento 2} \rightarrow \text{Retorno}$$
+$$-[a] \rightarrow a \rightarrow [Bool]$$
+
+---
+
+## 🐍 Conceptos Clave de Haskell y Tipos para el Examen
+
+1. **Polimorfismo Paramétrico (Las letras como `a`):**
+   * Una variable de tipo minúscula (como `a` en `[a] -> Int`) significa **cualquier tipo genérico** (puede ser un entero, un string, un booleano...).
+   * **¡Cuidado con la trampa de examen!** Una función con tipo `[a] -> Int` (como la longitud de una lista) **NO** exige que la lista sea de números; acepta listas de cualquier cosa (strings, booleanos, etc.).
+
+2. **Inferencia de Tipos y Coerción:**
+   * Haskell es un lenguaje fuertemente tipado e infiere los tipos de forma estática.
+   * No realiza conversiones automáticas locas (coerciones implícitas) entre tipos incompatibles.
+
+3. **Clases y Tipos Genéricos Múltiples:**
+   * Al igual que en Java puedes tener clases con varios parámetros (ej. `<K, V>`), en Haskell puedes combinar múltiples variables de tipo en una sola firma funcional (ej. `a -> b -> (a, b)`).

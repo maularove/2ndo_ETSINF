@@ -118,3 +118,42 @@ m´etodo no debe modificar el objeto y debe devolver null).
 
 ```
 ```
+
+---
+
+### ejercicio 4.
+```cs
+// Equivalente con for tradicional (normal)
+public int countHeavierThan(double w) {
+    int count = 0;
+    
+    for (int i = 0; i < animals.size(); i++) {
+        Animal a = animals.get(i); // Obtenemos el animal de la posición i
+        if (a.weight() > w) {
+            count++;
+        }
+    }
+    
+    return count;
+}
+```
+
+---
+
+### ejercicio 5.
+
+```cs
+public class Safari extends Zoo {
+
+    public boolean containsMammal(Mammal m) {
+        for (int i = 0; i < animals.size(); i++) {
+            Animal a = animals.get(i); // Obtenemos el animal en la posición i
+            if (m.equals(a)) {
+                return true; // Encontrado, devolvemos true inmediatamente
+            }
+        }
+        return false; // Si recorre todo el bucle sin encontrarlo, devuelve false
+    }
+
+}
+```
